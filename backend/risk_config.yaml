@@ -1,0 +1,15 @@
+# Risk lives HERE and is enforced in code. The LLM never sees or sets it.
+default_risk: high          # any tool not listed is treated as high
+max_plan_steps: 12
+tools:
+  find_users:           {risk: low, read_only: true}
+  get_ticket:           {risk: low, read_only: true}
+  create_ticket:        {risk: low}
+  update_ticket_status: {risk: low}
+  draft_reply:          {risk: low}
+  create_user_account:  {risk: medium, auto_approvable: true}
+  assign_license:       {risk: medium, auto_approvable: true}
+  send_welcome_email:   {risk: medium, auto_approvable: true}
+  reset_password:       {risk: high, auto_approvable: true}
+  revoke_access:        {risk: high, auto_approvable: false}
+  archive_account:      {risk: high, auto_approvable: false}
